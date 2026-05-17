@@ -1,0 +1,21 @@
+<div class="form">
+  <h2>Форма входа</h2>
+
+  <input
+    type="email"
+    placeholder="E-mail"
+    [formControl]="email"
+    [class.invalid]="email.invalid && email.touched"
+    [class.valid]="email.valid">
+
+  <input
+    type="password"
+    placeholder="Пароль"
+    [formControl]="password"
+    [class.invalid]="password.invalid && password.touched"
+    [class.valid]="password.valid">
+
+  <button (click)="send()">Отправить</button>
+
+  <pre *ngIf="result">{{ result | json }}</pre>
+</div>

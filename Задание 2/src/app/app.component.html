@@ -1,0 +1,35 @@
+<div class="form">
+  <h2>Форма</h2>
+
+  <form [formGroup]="form" (ngSubmit)="send()">
+    <input
+      type="email"
+      placeholder="E-mail"
+      formControlName="email"
+      [class.invalid]="form.get('email')?.invalid && form.get('email')?.touched">
+
+    <input
+      type="password"
+      placeholder="Пароль"
+      formControlName="password"
+      [class.invalid]="form.get('password')?.invalid && form.get('password')?.touched">
+
+    <label class="checkbox">
+      <input type="checkbox" formControlName="agree">
+      Согласен с условиями
+    </label>
+
+    <div class="hobbies" formArrayName="hobbies">
+      <p>Ваши увлечения:</p>
+      <div *ngFor="let h of hobbies.controls; let i = index" class="hobby-row">
+        <input [formControlName]="i" placeholder="Например, рисование">
+        <button type="button" (click)="removeHobby(i)">Удалить</button>
+      </div>
+    </div>
+    <button type="button" (click)="addHobby()">+ Добавить увлечение</button>
+
+    <button type="submit" [disabled]="form.invalid" class="submit">Отправить</button>
+  </form>
+
+  <pre *ngIf="result">{{ result | json }}</pre>
+</div>

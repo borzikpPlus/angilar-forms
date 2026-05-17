@@ -1,0 +1,10 @@
+<div class="form">
+  <h2>Форма входа</h2>
+
+  <input type="email" placeholder="E-mail" [(ngModel)]="email">
+  <input type="password" placeholder="Пароль" [(ngModel)]="password">
+
+  <button (click)="send()">Отправить</button>
+
+  <pre *ngIf="result">{{ result | json }}</pre>
+</div>
